@@ -95,7 +95,8 @@ Using the Bayesian Network and CPTs, calculate the marginal probabilities for ea
 
 ### P(A=True) Calculation
 
-P(A=True) = Σ_{i,s,t} P(I=i) × P(S=s) × P(T=t) × P(A=True | I=i, S=s, T=t)
+$$ P(A=True) = \sum_{i,s,t} P(I=i) \cdot P(S=s) \cdot P(T=t) \cdot P(A=True \mid I=i, S=s, T=t) $$
+
 
 | Term | I | S | T | Product |
 | :--- | :--- | :--- | :--- | :--- |
@@ -111,14 +112,17 @@ P(A=True) = Σ_{i,s,t} P(I=i) × P(S=s) × P(T=t) × P(A=True | I=i, S=s, T=t)
 
 ### P(F=True) Calculation
 
-P(F=True) = P(F=True|A=True) × P(A=True) + P(F=True|A=False) × P(A=False)
-= 0.8019 × 0.3058 + 0.0486 × (1 - 0.3058) = 0.245237 + 0.033756 = **0.2790**
+$$ P(F=\text{True}) = P(F=\text{True} \mid A=\text{True}) \times P(A=\text{True}) + P(F=\text{True} \mid A=\text{False}) \times P(A=\text{False}) $$
+
+$$ = 0.8019 \times 0.3058 + 0.0486 \times (1 - 0.3058) = 0.245237 + 0.033756 = 0.2790 $$
 
 ### P(O=True) Calculation
 
-P(O=True) = Σ_{i,f} P(O=True|I=i, F=f) × P(I=i) × P(F=f)
-= 1.0 × 0.04999 × 0.2790 + 0.0 × 0.04999 × 0.7210 + 1.0 × 0.95001 × 0.2790 + 1.0 × 0.95001 × 0.7210
-= 0.013947 + 0 + 0.265046 + 0.684964 = **0.9640**
+$$ P(O=\text{True}) = \sum_{i,f} P(O=\text{True} \mid I=i, F=f) \cdot P(I=i) \cdot P(F=f) $$
+
+$$ = (1.0 \times 0.04999 \times 0.2790) + (0.0 \times 0.04999 \times 0.7210) + (1.0 \times 0.95001 \times 0.2790) + (1.0 \times 0.95001 \times 0.7210) $$
+
+$$ = 0.013947 + 0 + 0.265046 + 0.684964 = 0.9640 $$
 
 ### Result Table for Task c
 
@@ -139,9 +143,10 @@ Answer the following:
 
 ### Query 1: P(A=True | S=True)
 
-**Method:** P(A=True | S=True) = P(A=True, S=True) / P(S=True)
+$$ P(A=\text{True} \mid S=\text{True}) = \frac{P(A=\text{True}, S=\text{True})}{P(S=\text{True})} $$
 
-P(A=True, S=True) = Σ_{i,t} P(I=i) × P(T=t) × P(S=True|I=i,T=t) × P(A=True|I=i,S=True,T=t)
+$$ P(A=\text{True}, S=\text{True}) = \sum_{i,t} P(I=i) \times P(T=t) \times P(S=\text{True} \mid I=i, T=t) \times P(A=\text{True} \mid I=i, S=\text{True}, T=t) $$
+
 
 | I | T | P(S=True&#124;I, T) | Contribution |
 | :--- | :---: | :---: | :--- |
@@ -150,30 +155,27 @@ P(A=True, S=True) = Σ_{i,t} P(I=i) × P(T=t) × P(S=True|I=i,T=t) × P(A=True|I
 | False | True | 0.2993 | 0.95001 × 0.09843 × 0.2993 × 0.7983 = 0.022340 |
 | False | False | 0.3015 | 0.95001 × 0.90157 × 0.3015 × 0.7478 = 0.193125 |
 
-P(A=True, S=True) = 0.001161 + 0.012718 + 0.022340 + 0.193125 = 0.229345
 
+$$ P(A=\text{True}, S=\text{True}) = 0.001161 + 0.012718 + 0.022340 + 0.193125 = 0.229345 $$
 
-P(S=True) = 0.300990
+$$ P(S=\text{True}) = 0.300990 $$
 
-
-**P(A=True | S=True) = 0.229345 / 0.300990 = 0.7620**
+$$ P(A=\text{True} \mid S=\text{True}) = \frac{0.229345}{0.300990} = 0.7620 $$
 
 ### Query 2: P(F=True | I=True)
 
-**Method:** P(F=True | I=True) = P(F=True, I=True) / P(I=True)
 
-P(F=True, I=True) = Σ_{s,t,a} P(I=True) × P(S=s) × P(T=t) × P(A=a|I=True,S=s,T=t) × P(F=True|A=a)
+$$ P(F=\text{True} \mid I=\text{True}) = \frac{P(F=\text{True}, I=\text{True})}{P(I=\text{True})} $$
 
-After summing over all 8 combinations (S in {T,F}, T in {T,F}, A in {T,F}):
+$$ P(F=\text{True}, I=\text{True}) = \sum_{s,t,a} P(I=\text{True}) \cdot P(S=s) \cdot P(T=t) \cdot P(A=a \mid I=\text{True}, S=s, T=t) \cdot P(F=\text{True} \mid A=a) $$
 
+After summing over all 8 combinations:
 
-P(F=True, I=True) = 0.037180
+$$ P(F=\text{True}, I=\text{True}) = 0.037180 $$
 
+$$ P(I=\text{True}) = 0.049990 $$
 
-P(I=True) = 0.049990
-
-
-**P(F=True | I=True) = 0.037180 / 0.049990 = 0.7437**
+$$ P(F=\text{True} \mid I=\text{True}) = \frac{0.037180}{0.049990} = 0.7437 $$
 
 ### Result Table for Task d
 
